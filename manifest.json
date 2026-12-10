@@ -1,0 +1,19 @@
+{
+  "name": "مساحة أمان",
+  "short_name": "مساحة أمان",
+  "start_url": "/Remonwaheed-/",
+  "scope": "/Remonwaheed-/",
+  "display": "standalone",
+  "background_color": "#0f1b2d",
+  "theme_color": "#0f1b2d",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "./icon.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
