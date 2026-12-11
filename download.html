@@ -3,16 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>تحميل تطبيق مساحة أمان | أ. ريمون وحيد</title>
+  <title>مساحة أمان | أ. ريمون وحيد — تحميل التطبيق</title>
   <style>
     :root {
-      --bg: #f4f7f5;
+      --bg: #f2f6f4;
       --card: #ffffff;
-      --primary: #1f4e43;
-      --primary-hover: #173c33;
-      --accent: #e9f1ee;
-      --text: #1e2925;
-      --muted: #5a6b65;
+      --primary: #1b4d41;
+      --primary-dark: #12362d;
+      --accent: #e6f0ec;
+      --gold-soft: #fdf7e7;
+      --gold-border: #edd79b;
+      --text: #1c2824;
+      --muted: #586963;
       --border: #dce6e2;
     }
 
@@ -24,24 +26,35 @@
 
     body {
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
-      background: linear-gradient(180deg, #eef4f1 0%, var(--bg) 100%);
+      background: radial-gradient(circle at top, #e4efe9 0%, var(--bg) 60%);
       color: var(--text);
-      line-height: 1.7;
-      padding: 24px 16px;
+      line-height: 1.75;
+      padding: 20px 14px 36px;
     }
 
     .container {
-      max-width: 680px;
+      max-width: 720px;
       margin: 0 auto;
+    }
+
+    .top-banner {
+      background: linear-gradient(135deg, var(--primary) 0%, #276858 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 14px 18px;
+      text-align: center;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 20px rgba(27, 77, 65, 0.14);
     }
 
     .card {
       background: var(--card);
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 28px 22px;
-      box-shadow: 0 10px 30px rgba(24, 54, 46, 0.06);
-      margin-bottom: 18px;
+      border-radius: 24px;
+      padding: 28px 20px;
+      box-shadow: 0 12px 32px rgba(20, 48, 41, 0.06);
     }
 
     .header {
@@ -50,30 +63,32 @@
     }
 
     .logo {
-      width: 84px;
-      height: 84px;
-      border-radius: 20px;
+      width: 88px;
+      height: 88px;
+      border-radius: 22px;
       object-fit: cover;
       border: 2px solid var(--border);
       margin-bottom: 12px;
       background: var(--accent);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
     }
 
     .badge {
       display: inline-block;
       background: var(--accent);
       color: var(--primary);
-      font-size: 13px;
-      font-weight: 600;
-      padding: 4px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 5px 14px;
       border-radius: 999px;
       margin-bottom: 10px;
     }
 
     h1 {
-      font-size: 24px;
+      font-size: 26px;
       color: var(--primary);
       margin-bottom: 6px;
+      letter-spacing: -0.2px;
     }
 
     .subtitle {
@@ -81,13 +96,41 @@
       font-size: 15px;
     }
 
-    .cta-box {
-      background: var(--accent);
-      border: 1px solid #cfe0d9;
-      border-radius: 16px;
-      padding: 20px 16px;
+    .warm-quote {
+      background: #f9fbfa;
+      border-right: 4px solid var(--primary);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin: 18px 0 22px;
+      color: #263631;
+      font-size: 14.5px;
+    }
+
+    .highlights {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .highlight-pill {
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: #4a3b14;
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 600;
       text-align: center;
-      margin: 20px 0 24px;
+    }
+
+    .cta-box {
+      background: linear-gradient(180deg, #eef6f2 0%, #e4efe9 100%);
+      border: 1px solid #c9ddd4;
+      border-radius: 20px;
+      padding: 22px 16px;
+      text-align: center;
+      margin-bottom: 26px;
     }
 
     .btn-download {
@@ -96,25 +139,26 @@
       color: #ffffff;
       text-decoration: none;
       font-weight: 700;
-      font-size: 16px;
-      padding: 14px 28px;
-      border-radius: 12px;
-      transition: background 0.2s ease, transform 0.15s ease;
+      font-size: 16.5px;
+      padding: 15px 30px;
+      border-radius: 14px;
+      box-shadow: 0 8px 18px rgba(27, 77, 65, 0.22);
+      transition: transform 0.15s ease, background 0.2s ease;
     }
 
     .btn-download:hover {
-      background: var(--primary-hover);
-      transform: translateY(-1px);
+      background: var(--primary-dark);
+      transform: translateY(-2px);
     }
 
     .meta {
-      margin-top: 10px;
+      margin-top: 11px;
       font-size: 13px;
       color: var(--muted);
     }
 
     .section-title {
-      font-size: 17px;
+      font-size: 18px;
       color: var(--primary);
       margin-bottom: 12px;
       font-weight: 700;
@@ -124,26 +168,52 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: 12px;
-      margin-bottom: 22px;
+      margin-bottom: 24px;
     }
 
     .feature-item {
-      background: #fafcfb;
+      background: #fbfdfc;
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 16px;
+      border-radius: 16px;
+      padding: 15px 16px;
+    }
+
+    .feature-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 5px;
+      flex-wrap: wrap;
     }
 
     .feature-item strong {
-      display: block;
       color: var(--text);
-      margin-bottom: 4px;
-      font-size: 15px;
+      font-size: 15.5px;
+    }
+
+    .tag-free {
+      background: #e1f3ea;
+      color: #15573c;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .tag-fair {
+      background: #eef2f6;
+      color: #2c4257;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
     }
 
     .feature-item span {
       color: var(--muted);
       font-size: 14px;
+      display: block;
     }
 
     .steps {
@@ -157,10 +227,10 @@
     }
 
     .note {
-      background: #f8faf9;
-      border-right: 4px solid var(--primary);
+      background: #f7faf9;
+      border: 1px solid var(--border);
       padding: 12px 14px;
-      border-radius: 10px;
+      border-radius: 14px;
       font-size: 13.5px;
       color: var(--muted);
       margin-top: 14px;
@@ -168,18 +238,24 @@
 
     .footer {
       text-align: center;
-      font-size: 13px;
+      font-size: 13.5px;
       color: var(--muted);
-      margin-top: 10px;
+      margin-top: 16px;
     }
 
     .footer a {
       color: var(--primary);
       text-decoration: none;
-      font-weight: 600;
+      font-weight: 700;
     }
 
-    @media (min-width: 560px) {
+    @media (min-width: 600px) {
+      .card {
+        padding: 34px 30px;
+      }
+      .highlights {
+        grid-template-columns: repeat(3, 1fr);
+      }
       .features {
         grid-template-columns: 1fr 1fr;
       }
@@ -191,12 +267,26 @@
 </head>
 <body>
   <div class="container">
+    <div class="top-banner">
+      أول جلسة مجانية • الجلسات الجماعية مجانية • أسعار على قد الإيد
+    </div>
+
     <div class="card">
       <div class="header">
         <img src="icon.png" alt="شعار مساحة أمان" class="logo" onerror="this.style.display='none'" />
         <div class="badge">تطبيق أندرويد الرسمي</div>
         <h1>مساحة أمان</h1>
         <p class="subtitle">للاستشارات النفسية والعلاج الجماعي الموثوق مع <strong>أ. ريمون وحيد</strong></p>
+      </div>
+
+      <div class="warm-quote">
+        مش لازم تشيل همّك لوحدك ولا تتردد تبدأ خطوة صغيرة نحو راحتك. هنا مكان هادي، دافي، ومليان احترام وخصوصية… تاخد فيه نفسك وتتكلم براحتك ومن غير أي أحكام.
+      </div>
+
+      <div class="highlights">
+        <div class="highlight-pill">أول جلسة مجانية تماماً</div>
+        <div class="highlight-pill">الجلسات الجماعية مجانية</div>
+        <div class="highlight-pill">أسعار ميسّرة وعلى قد الإيد</div>
       </div>
 
       <div class="cta-box">
@@ -208,22 +298,33 @@
         >
           تحميل تطبيق مساحة أمان (APK)
         </a>
-        <div class="meta">متوافق مع أجهزة أندرويد • تجربة آمنة وخصوصية كاملة</div>
+        <div class="meta">متوافق مع أجهزة أندرويد • سرية وخصوصية كاملة</div>
       </div>
 
-      <div class="section-title">ماذا يقدم لك التطبيق؟</div>
+      <div class="section-title">الخدمات والنظام داخل التطبيق</div>
       <div class="features">
         <div class="feature-item">
-          <strong>جلسات فردية بخصوصية</strong>
-          <span>احجز بالاسم الحقيقي أو بهوية مجهولة تماماً، واستلم كود متابعة سري لغرفة محادثتك الخاصة.</span>
+          <div class="feature-top">
+            <strong>الجلسات الفردية</strong>
+            <span class="tag-free">أول جلسة مجانية</span>
+          </div>
+          <span>احجز بالاسم الحقيقي أو بهوية مجهولة تماماً، واستلم كود متابعة سري لغرفة محادثتك الخاصة، وبأسعار مناسبة وعلى قد الإيد.</span>
         </div>
+
         <div class="feature-item">
-          <strong>مساحة الدعم الجماعي</strong>
-          <span>مشاركة ودعم نفسي داخل بيئة منظمة وآمنة تراعى فيها الخصوصية والاحترام.</span>
+          <div class="feature-top">
+            <strong>الجلسات الجماعية</strong>
+            <span class="tag-free">مجانية بالكامل</span>
+          </div>
+          <span>مساحة دعم جماعي دافئة ومنظمة تشارك فيها وتسمع تجارب غيرك في بيئة آمنة ومريحة.</span>
         </div>
+
         <div class="feature-item">
-          <strong>وصول سريع ومتابعة سهلة</strong>
-          <span>ادخل لغرفة جلستك الخاصة وتابع تفاصيلك بسهولة من مكان واحد.</span>
+          <div class="feature-top">
+            <strong>مرونة وخصوصية من البداية</strong>
+            <span class="tag-fair">أسعار على قد الإيد</span>
+          </div>
+          <span>تقدر تبدأ وتجرّب الجلسة الأولى مجاناً، وتدخل غرفتك الخاصة وتتابع جلساتك بسهولة من مكان واحد.</span>
         </div>
       </div>
 
@@ -231,16 +332,16 @@
       <ol class="steps">
         <li>اضغط على زر <strong>تحميل تطبيق مساحة أمان (APK)</strong> وانتظر اكتمال تنزيل الملف.</li>
         <li>افتح الملف من إشعار التحميل أو من مجلد <strong>Downloads</strong> واضغط <strong>تثبيت</strong>.</li>
-        <li>إذا ظهر لك تنبيه بخصوص التثبيت من المتصفح أو الملفات، فعّل <strong>السماح بالتثبيت من هذا المصدر</strong> أو اختر <strong>تثبيت على أي حال</strong>.</li>
+        <li>إذا ظهر تنبيه أمان من المتصفح أو الملفات، فعّل <strong>السماح بالتثبيت من هذا المصدر</strong> أو اختر <strong>تثبيت على أي حال</strong>.</li>
       </ol>
 
       <div class="note">
-        ملاحظة: ظهور رسالة الأمان عند التثبيت خارج متجر Google Play أمر طبيعي تماماً لأي تطبيق يُثبّت عبر ملف APK.
+        ملاحظة: ظهور رسالة الأمان عند التثبيت خارج متجر Google Play أمر طبيعي لأي تطبيق يُثبّت عبر ملف APK.
       </div>
     </div>
 
     <div class="footer">
-      يمكنك أيضاً فتح النسخة المباشرة عبر المتصفح من هنا:
+      يمكنك أيضاً فتح النسخة المباشرة من المتصفح:
       <a href="https://remonw2711-hub.github.io/Remonwaheed-/">منصة مساحة أمان</a>
     </div>
   </div>
