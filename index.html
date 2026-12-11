@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مساحة أمان | أ. ريمون وحيد - للاستشارات النفسية والعلاج الجماعي</title><link rel="manifest" href="./manifest.json">
-<meta name="theme-color" content="#0f1b2d">
+  <title>مساحة أمان | أ. ريمون وحيد - للاستشارات النفسية والعلاج الجماعي</title>
+  <link rel="manifest" href="./manifest.json">
+  <meta name="theme-color" content="#0f1b2d">
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -129,11 +130,12 @@
           <span>حجز جلسة فردية</span>
         </button>
 
-        <button onclick="switchTab('private')" id="tab-btn-private" class="tab-btn bg-warmBeige-100 text-slate-700 hover:bg-warmBeige-200 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer">
+        <button onclick="switchTab('private')" id="tab-btn-private" class="tab-btn relative bg-warmBeige-100 text-slate-700 hover:bg-warmBeige-200 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer">
           <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
           </svg>
           <span>غرفة جلستي الخاصة</span>
+          <span id="private-unread-dot" class="hidden w-2.5 h-2.5 rounded-full bg-rose-600 animate-ping"></span>
         </button>
 
         <button onclick="switchTab('group')" id="tab-btn-group" class="tab-btn bg-warmBeige-100 text-slate-700 hover:bg-warmBeige-200 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer">
@@ -166,7 +168,7 @@
     <section id="section-booking" class="tab-section fade-in space-y-6">
       <div class="bg-gradient-to-l from-slateDeep-800 via-emeraldCalm-800 to-emeraldCalm-700 text-white rounded-3xl p-6 sm:p-8 shadow-md relative overflow-hidden">
         <div class="relative z-10 max-w-2xl space-y-2.5">
-          <span class="inline-block bg-white/15 backdrop-blur-xs text-emeraldCalm-100 text-xs font-bold px-3 py-1 rounded-full">رعاية نفسية متخصصة في بيئة آمنة</span>
+          <span class="inline-block bg-white/15 backdrop-blur-xs text-emeraldCalm-100 text-xs font-bold px-3 py-1 rounded-full">رعاية نفسية متخصصة في بيئة آمنة • أول جلسة مجانية</span>
           <h2 class="text-2xl sm:text-3xl font-bold font-serif">ابدأ رحلة التعافي بالطريقة التي تريحك</h2>
           <p class="text-emeraldCalm-50/90 text-sm sm:text-base leading-relaxed">
             احجز جلستك الفردية مع <strong>أ. ريمون وحيد</strong> بالاسم الحقيقي أو بهوية مجهولة تماماً. فور تأكيد الطلب ستستلم <strong>كود متابعة سري (مثل RM-4821)</strong> يفتح لك غرفة محادثة خاصة ومباشرة.
@@ -260,7 +262,7 @@
             <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
           </div>
           <div>
-            <h3 class="text-lg font-bold text-emeraldCalm-800">تم حفظ طلب حجزك بنجاح!</h3>
+            <h3 class="text-lg font-bold text-emeraldCalm-800">تم حفظ طلب حجزك وإبلاغ أ. ريمون فوراً!</h3>
             <p class="text-xs sm:text-sm text-slate-600 mt-1 max-w-lg mx-auto">
               احتفظ بكود المتابعة السري التالي؛ ستستخدمه للدخول إلى <strong>غرفة جلستك الخاصة</strong> ومتابعة الموعد والتحدث مع أ. ريمون وحيد:
             </p>
@@ -273,9 +275,12 @@
             </button>
           </div>
 
-          <div class="pt-2">
+          <div class="pt-2 flex flex-col sm:flex-row items-center justify-center gap-2.5">
             <button type="button" onclick="goToMyPrivateRoom()" class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-slateDeep-800 hover:bg-slateDeep-900 text-white font-bold text-sm shadow transition cursor-pointer">
               دخول مباشر إلى غرفة جلستي الخاصة &larr;
+            </button>
+            <button type="button" onclick="enableBrowserNotifications()" id="booking-notify-btn" class="w-full sm:w-auto px-5 py-3 rounded-2xl bg-emeraldCalm-100 hover:bg-emeraldCalm-200 text-emeraldCalm-800 font-bold text-xs sm:text-sm transition cursor-pointer">
+              تفعيل إشعارات الردود على جهازي
             </button>
           </div>
         </div>
@@ -284,8 +289,13 @@
 
     <!-- ==================== 2. PRIVATE SESSION ROOM SECTION ==================== -->
     <section id="section-private" class="tab-section hidden fade-in space-y-5">
-      <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-xs border border-warmBeige-200">
-        <label for="lookup-code-input" class="block text-sm font-bold text-slateDeep-800 mb-2">أدخل كود المتابعة الخاص بجلستك (مثل RM-4821)</label>
+      <div class="bg-white rounded-3xl p-5 sm:p-6 shadow-xs border border-warmBeige-200 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <label for="lookup-code-input" class="block text-sm font-bold text-slateDeep-800">أدخل كود المتابعة الخاص بجلستك (مثل RM-4821)</label>
+          <button type="button" id="client-notify-btn" onclick="enableBrowserNotifications()" class="px-3 py-1.5 rounded-xl bg-emeraldCalm-50 hover:bg-emeraldCalm-100 text-emeraldCalm-800 border border-emeraldCalm-200 text-xs font-bold transition cursor-pointer">
+            تفعيل إشعارات الردود الفورية
+          </button>
+        </div>
         <div class="flex flex-col sm:flex-row gap-2.5">
           <input type="text" id="lookup-code-input" placeholder="RM-XXXX" class="flex-1 px-4 py-3 rounded-xl bg-warmBeige-50 border border-warmBeige-300 focus:border-emeraldCalm-600 focus:bg-white focus:outline-none text-base font-mono uppercase transition" />
           <button type="button" onclick="loadPrivateSessionByCode()" class="px-6 py-3 rounded-xl bg-emeraldCalm-600 hover:bg-emeraldCalm-700 text-white font-bold text-sm transition shrink-0 cursor-pointer">
@@ -334,7 +344,7 @@
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-warmBeige-200 pb-4">
           <div>
             <h2 class="text-lg sm:text-xl font-bold text-slateDeep-900 font-serif">مساحة الدعم الجماعي والنقاش الموجّه</h2>
-            <p class="text-xs sm:text-sm text-slate-500">مساحة آمنة لتبادل الدعم والخبرات بإشراف أ. ريمون وحيد</p>
+            <p class="text-xs sm:text-sm text-slate-500">مساحة آمنة مجانية لتبادل الدعم والخبرات بإشراف أ. ريمون وحيد</p>
           </div>
 
           <div class="w-full sm:w-64">
@@ -402,11 +412,16 @@
         <div class="bg-slateDeep-800 text-white rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 shadow-sm">
           <div>
             <h2 class="text-lg font-bold">مرحباً بك، أ. ريمون وحيد</h2>
-            <p id="admin-active-email" class="text-xs text-slate-300">حساب الأخصائي • متصل مباشرة بـ Firebase Auth و Cloud Firestore</p>
+            <p id="admin-active-email" class="text-xs text-slate-300">حساب الأخصائي • إشعارات تيليجرام مفعّلة تلقائياً</p>
           </div>
-          <button onclick="adminLogout()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition cursor-pointer">
-            تسجيل خروج
-          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" onclick="testTelegramAlert()" class="px-3.5 py-2 rounded-xl bg-emeraldCalm-600 hover:bg-emeraldCalm-700 text-white text-xs font-bold transition cursor-pointer">
+              اختبار إشعار تيليجرام
+            </button>
+            <button onclick="adminLogout()" class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold transition cursor-pointer">
+              تسجيل خروج
+            </button>
+          </div>
         </div>
 
         <div class="grid grid-cols-3 gap-3 sm:gap-4">
@@ -505,6 +520,103 @@
       measurementId: "G-K9YXQVHJJW"
     };
 
+    // ==================== TELEGRAM ADMIN NOTIFICATIONS CONFIG ====================
+    const TELEGRAM_BOT_TOKEN = "9064801778:AAEVgQ55JAASWSnnGICLzjDd1E5QQSmc2B4";
+    const TELEGRAM_ADMIN_CHAT_ID = "6132622753";
+
+    async function sendTelegramNotification(messageText) {
+      try {
+        const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+        await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            chat_id: TELEGRAM_ADMIN_CHAT_ID,
+            text: messageText,
+            parse_mode: "HTML"
+          })
+        });
+      } catch (err) {
+        console.warn("Telegram notification error:", err);
+      }
+    }
+
+    window.testTelegramAlert = async function () {
+      await sendTelegramNotification(
+        `✅ <b>اختبار إشعارات مساحة أمان</b>\nالربط يعمل بنجاح! ستصلك هنا أي حجوزات جديدة أو رسائل من العملاء فوراً.`
+      );
+      showToast("تم إرسال رسالة تجريبية إلى حسابك على تيليجرام!");
+    };
+
+    // ==================== CLIENT SOUND & SYSTEM NOTIFICATION HELPERS ====================
+    function playSoftChime() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(660, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(880, ctx.currentTime + 0.16);
+        gain.gain.setValueAtTime(0.08, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        osc.stop(ctx.currentTime + 0.36);
+      } catch (e) {}
+    }
+
+    window.enableBrowserNotifications = async function () {
+      if (!("Notification" in window)) {
+        return showToast("متصفحك سيعرض التنبيهات الصوتية والمرئية داخل الصفحة تلقائياً.");
+      }
+      if (Notification.permission === "granted") {
+        updateNotifyButtonsUI(true);
+        return showToast("الإشعارات مفعّلة بالفعل على جهازك!");
+      }
+      const perm = await Notification.requestPermission();
+      if (perm === "granted") {
+        updateNotifyButtonsUI(true);
+        showToast("تم تفعيل إشعارات الردود الفورية بنجاح!");
+      } else {
+        showToast("تم رفض إذن الإشعارات من المتصفح، ستظهر لك التنبيهات داخل التطبيق.");
+      }
+    };
+
+    function updateNotifyButtonsUI(granted) {
+      const text = granted ? "الإشعارات مفعّلة ✓" : "تفعيل إشعارات الردود الفورية";
+      const btn1 = document.getElementById("client-notify-btn");
+      const btn2 = document.getElementById("booking-notify-btn");
+      if (btn1) btn1.textContent = text;
+      if (btn2) btn2.textContent = text;
+    }
+
+    function notifyClientLocally(title, body) {
+      playSoftChime();
+      showToast(`${title}: ${body}`);
+
+      const privateSection = document.getElementById("section-private");
+      if (privateSection && privateSection.classList.contains("hidden")) {
+        const dot = document.getElementById("private-unread-dot");
+        if (dot) dot.classList.remove("hidden");
+      }
+
+      if ("Notification" in window && Notification.permission === "granted") {
+        try {
+          new Notification(title, {
+            body,
+            icon: "./icon.png"
+          });
+        } catch (e) {}
+      }
+    }
+
+    if ("Notification" in window && Notification.permission === "granted") {
+      updateNotifyButtonsUI(true);
+    }
+
     const ALLOWED_SPECIALISTS = [
       "remon.rw.05@gmail.com",
       "remon.w.2711@gmail.com"
@@ -552,7 +664,7 @@
       document.getElementById("toast-message").textContent = msg;
       box.classList.remove("hidden");
       clearTimeout(window._toastTimeout);
-      window._toastTimeout = setTimeout(() => box.classList.add("hidden"), 4000);
+      window._toastTimeout = setTimeout(() => box.classList.add("hidden"), 4500);
     };
 
     window.hideToast = function () {
@@ -572,6 +684,9 @@
       activeBtn.classList.remove("bg-warmBeige-100", "text-slate-700");
 
       if (tabName === "private") {
+        const dot = document.getElementById("private-unread-dot");
+        if (dot) dot.classList.add("hidden");
+
         const savedCode = localStorage.getItem("remon_last_booking_code");
         const input = document.getElementById("lookup-code-input");
         if (savedCode && !input.value) {
@@ -662,6 +777,19 @@
           createdAt: serverTimestamp()
         });
 
+        // إرسال إشعار فوري للأخصائي على تيليجرام
+        const identityText = identityType === "anonymous" ? "هوية مجهولة" : "بالاسم الحقيقي";
+        const tgMsg =
+          `🆕 <b>حجز جلسة جديد في مساحة أمان</b>\n\n` +
+          `🔑 <b>كود المتابعة:</b> <code>${escapeHTML(trackingCode)}</code>\n` +
+          `👤 <b>العميل:</b> ${escapeHTML(clientName)} (${identityText})\n` +
+          `📋 <b>نوع الجلسة:</b> ${escapeHTML(sessionType)}\n` +
+          `💬 <b>الوسيلة:</b> ${escapeHTML(commMethod)}\n` +
+          `📞 <b>التواصل:</b> ${escapeHTML(contact)}\n` +
+          `⏰ <b>الموعد المفضل:</b> ${escapeHTML(preferredTime)}\n` +
+          (note ? `📝 <b>ملاحظة:</b> ${escapeHTML(note)}` : "");
+        sendTelegramNotification(tgMsg);
+
         lastGeneratedCode = trackingCode;
         localStorage.setItem("remon_last_booking_code", trackingCode);
 
@@ -670,7 +798,7 @@
         document.getElementById("booking-form").reset();
         toggleIdentityMode();
         toggleContactField();
-        showToast("تم تسجيل حجزك في قاعدة البيانات بنجاح!");
+        showToast("تم تسجيل حجزك وإرسال إشعار فوري للأخصائي!");
       } catch (err) {
         console.error("Booking Error:", err);
         setConnectionStatus(false, "خطأ في الاتصال بقاعدة البيانات: " + err.message);
@@ -725,6 +853,9 @@
         if (unsubClientBooking) unsubClientBooking();
         if (unsubClientMessages) unsubClientMessages();
 
+        let previousStatus = null;
+        let isInitialMessagesLoad = true;
+
         unsubClientBooking = onSnapshot(doc(db, "bookings", activeClientBookingDocId), (docSnap) => {
           if (!docSnap.exists()) {
             document.getElementById("private-room-container").classList.add("hidden");
@@ -735,6 +866,14 @@
           document.getElementById("room-code-badge").textContent = data.trackingCode;
           document.getElementById("room-client-name").textContent = data.clientName;
           document.getElementById("room-session-meta").textContent = `${data.sessionType} • ${data.commMethod} • الموعد: ${data.preferredTime}`;
+
+          if (previousStatus && previousStatus !== data.status) {
+            notifyClientLocally(
+              "تحديث في حالة جلستك - مساحة أمان",
+              `تم تغيير حالة حجزك (${data.trackingCode}) إلى: ${data.status}`
+            );
+          }
+          previousStatus = data.status;
 
           const pill = document.getElementById("room-status-pill");
           pill.textContent = data.status;
@@ -753,6 +892,21 @@
         );
 
         unsubClientMessages = onSnapshot(msgsQuery, (snap) => {
+          if (!isInitialMessagesLoad) {
+            snap.docChanges().forEach((change) => {
+              if (change.type === "added") {
+                const msg = change.doc.data();
+                if (msg.sender === "therapist") {
+                  notifyClientLocally(
+                    "رسالة جديدة من أ. ريمون وحيد",
+                    msg.text
+                  );
+                }
+              }
+            });
+          }
+          isInitialMessagesLoad = false;
+
           const list = document.getElementById("private-messages-list");
           list.innerHTML = "";
           if (snap.empty) {
@@ -795,6 +949,7 @@
       if (!text) return;
 
       const clientName = document.getElementById("room-client-name").textContent || "العميل";
+      const roomCode = document.getElementById("room-code-badge").textContent || "";
       input.value = "";
 
       try {
@@ -804,6 +959,14 @@
           text,
           createdAt: serverTimestamp()
         });
+
+        // إشعار فوري للأخصائي على تيليجرام عند رسالة جديدة في الغرفة الخاصة
+        sendTelegramNotification(
+          `💬 <b>رسالة جديدة في الغرفة الخاصة</b>\n\n` +
+          `🔑 <b>الكود:</b> <code>${escapeHTML(roomCode)}</code>\n` +
+          `👤 <b>المرسل:</b> ${escapeHTML(clientName)}\n` +
+          `✉️ <b>الرسالة:</b> ${escapeHTML(text)}`
+        );
       } catch (err) {
         showToast("تعذر إرسال الرسالة: " + err.message);
       }
@@ -904,6 +1067,16 @@
           pinned: false,
           createdAt: serverTimestamp()
         });
+
+        // إشعار للأخصائي على تيليجرام عند مشاركة جديدة في الدعم الجماعي (إلا إذا كان الأخصائي هو اللي بيكتب)
+        if (!currentSpecialistUser) {
+          sendTelegramNotification(
+            `👥 <b>مشاركة جديدة في الدعم الجماعي</b>\n\n` +
+            `🏷️ <b>الغرفة:</b> ${escapeHTML(topic)}\n` +
+            `👤 <b>العضو:</b> ${escapeHTML(senderName)}\n` +
+            `📝 <b>المشاركة:</b> ${escapeHTML(text)}`
+          );
+        }
       } catch (err) {
         showToast("تعذر نشر الرسالة: " + err.message);
       }
@@ -1096,7 +1269,7 @@
       if (!db || !currentSpecialistUser) return;
       try {
         await updateDoc(doc(db, "bookings", bookingId), { status: newStatus });
-        showToast(`تم تحديث حالة الحجز إلى "${newStatus}"`);
+        showToast(`تم تحديث حالة الحجز إلى "${newStatus}" وسيصل تنبيه للعميل`);
       } catch (err) {
         showToast("خطأ في تحديث الحالة: " + err.message);
       }
